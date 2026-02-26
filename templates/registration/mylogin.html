@@ -1,0 +1,55 @@
+{% extends 'base_accounts.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-4">
+
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">Login</h3>
+                    <!-- Error message -->
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        Invalid username or password
+                    </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ next }}" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            {{ form.username }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            {{ form.password }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Login
+                        </button>
+                    </form>
+
+
+                </div>
+                <div class="card-footer text-muted text-center">
+                    New to Django Boards? <a href="{% url 'signup' %}">Sign up</a>
+                </div>
+            </div>
+            <div class="text-center py-2">
+                <small>
+                    <a href="{% url 'password_reset' %}" class="text-muted">Forgot your password?</a>
+                </small>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+{% endblock %}
