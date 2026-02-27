@@ -80,6 +80,10 @@ WSGI_APPLICATION = 'mydjangoapp.wsgi.application'
 
 DATABASES = {
     'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    },
+    'default-1': {
         'ENGINE': 'django.db.backends.mysql', # We will use mysql
         'NAME': 'mydjangoDb', # Name of the database
         'USER': 'root',
